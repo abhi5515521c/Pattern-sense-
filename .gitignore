@@ -1,0 +1,21 @@
+# Real-time Image Analysis System
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project Specific
+data/uploads/
+data/debug/
+models/*.h5
+
+# OS Files
+.DS_Store
+Thumbs.db

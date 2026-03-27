@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PatternSense | AI Visual Analysis System</title>
+    <meta name="description" content="Automated pattern recognition and quality analysis system powered by OpenCV and TensorFlow.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='assets/logo.svg') }}" type="image/svg+xml">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <div class="icon"></div>
+                PatternSense
+            </div>
+            
+            <nav class="system-status">
+                <div class="status-indicator"></div>
+                <span>Engine: GPU Accelerated</span>
+                <span class="divider">|</span>
+                <span id="model-status">Model: Loading...</span>
+            </nav>
+        </header>
+
+        <aside>
+            <section class="metrics">
+                <h3 class="card-title">Analysis Metrics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="val" id="pattern-count">0</span>
+                        <span class="label">Total Patterns Detected</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="val" id="avg-confidence">0%</span>
+                        <span class="label">Mean Confidence (TF)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="val" id="latency">--ms</span>
+                        <span class="label">Inference Latency</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-list">
+                <h3 class="card-title">Detected Samples</h3>
+                <div id="results-container">
+                    <!-- Dynamic results will be injected here -->
+                    <div class="result-row" style="color: var(--text-secondary); font-style: italic;">
+                        Waiting for input...
+                    </div>
+                </div>
+            </section>
+
+            <section class="controls">
+                <h3 class="card-title">System Controls</h3>
+                
+                <div class="file-input-wrapper">
+                    <button class="btn btn-primary" style="width: 100%;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        Upload Local Sequence
+                    </button>
+                    <input type="file" id="image-upload" accept="image/*">
+                </div>
+
+                <button class="btn btn-outline" id="toggle-camera">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    Real-time (MJPEG)
+                </button>
+
+                <button class="btn btn-outline" id="reset-view">
+                    Reset Analysis
+                </button>
+            </section>
+        </aside>
+
+        <main id="viewport">
+            <div class="viewer-overlay" id="resolution-info">
+                640 x 480 | LIVE_FEED
+            </div>
+            
+            <!-- Default image placeholder -->
+            <img id="display-frame" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Process Viewport">
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

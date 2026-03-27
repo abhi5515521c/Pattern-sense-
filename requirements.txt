@@ -1,0 +1,8 @@
+opencv-python
+tensorflow
+flask
+flask-cors
+numpy
+Pillow
+matplotlib
+python-dotenv
